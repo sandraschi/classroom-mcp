@@ -17,3 +17,7 @@ reports/
 *.bak
 *.bak.*
 *.egg-info/
+
+# editor and agent backup files
+*.bak-*
+*.bak_*
