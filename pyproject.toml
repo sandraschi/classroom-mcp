@@ -39,6 +39,7 @@ ignore = ["E501"]
 "scripts/**/*" = ["T20"]
 [dependency-groups]
 dev = [
+    "pyright>=1.1.370",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
     "pytest-cov>=7.1.0",

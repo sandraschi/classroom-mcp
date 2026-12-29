@@ -45,10 +45,11 @@ async def _get_pooled_connection() -> aiosqlite.Connection:
     os.makedirs(os.path.dirname(cfg.db_path) or ".", exist_ok=True)
     async with _db_pool_lock:
         if _db_conn is None:
-            _db_conn = await aiosqlite.connect(cfg.db_path)
-            _db_conn.row_factory = aiosqlite.Row
-            await _db_conn.execute("PRAGMA journal_mode=WAL")
-            await _db_conn.execute("PRAGMA foreign_keys=ON")
+            conn = await aiosqlite.connect(cfg.db_path)
+            conn.row_factory = aiosqlite.Row
+            await conn.execute("PRAGMA journal_mode=WAL")
+            await conn.execute("PRAGMA foreign_keys=ON")
+            _db_conn = conn
         return _db_conn
 
 

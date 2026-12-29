@@ -24,6 +24,6 @@ jobs:
       - name: Ruff format check
         run: uv run ruff format src/ --check
       - name: Pyright
-        run: uvx pyright src/
+        run: uv run pyright src/
       - name: Pytest
         run: uv run pytest tests/ -q
