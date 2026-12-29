@@ -7,6 +7,8 @@
   dependency). `uvx pyright` could not see installed packages and failed every run.
 - `database.py`: the pooled connection is only published once its pragmas are set,
   which also clears three pyright errors.
+- Log entries written in the same clock tick shared one id, so the Logs page could
+  skip them when polling. Ids now always increase.
 - Docs: README, STATUS, TODO, AGENTS, CLAUDE and llms-full.txt match the code
   (partial webapp, existing tests, missing tools, public repo).
 
