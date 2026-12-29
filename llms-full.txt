@@ -6,7 +6,7 @@ Owner: Sandra Schipal, Vienna. Depends on learnbot-mcp (:11101) for lesson conte
 ## Ports
 
 - Backend (Starlette REST + SPA): 11105
-- Frontend (reserved; webapp not yet built): 11106
+- Frontend (Vite dev server, `web_sota/`): 11106
 
 ## MCP tools (45, stdio via `python -m classroom_mcp`)
 
@@ -34,7 +34,8 @@ GET /health, GET /api/health, GET /api/status, POST /api/shutdown,
 /api/students (GET/POST), /api/students/{id} (GET/DELETE),
 /api/classes (GET/POST), /api/classes/{id} (GET/DELETE),
 /api/classes/{id}/students (POST), /api/assignments (GET/POST),
-/api/assignments/{id} (DELETE), /api/progress (GET/POST).
+/api/assignments/{id} (DELETE), /api/progress (GET/POST), /api/courses (GET),
+/api/tools (GET), /api/logs (GET/DELETE), /api/logs/stats, /api/logs/export.
 CORS: explicit Tauri origins + Tailscale/LAN regex. SPA served from web_sota/dist when built.
 
 ## Config vars (.env; see .env.example)

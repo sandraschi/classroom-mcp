@@ -21,16 +21,18 @@ Log buffer: ring buffer (`CLASSROOM_LOG_MAX_ENTRIES`, default 2000) behind
 
 ## Status
 
-Two regression tests exist (`tests/test_student_upsert.py`, `tests/test_learnbot_bridge.py`) covering an email-upsert collision bug and a learnbot-mcp bridge port/path bug that both shipped undetected before the tests were written — see `CHANGELOG.md` (0.2.0). Both currently pass. Test coverage beyond those two regressions is thin; most of the 45 tools have no automated test.
+The pytest suite covers the student email upsert, the learnbot-mcp bridge, the activity log and the tool logging middleware. Coverage is about 42%: the REST API (`api.py`) and most of the 45 tools have no automated test.
 
-See `TODO.md` for what's planned next — webapp pages (roster, courses, timetable, progress dashboard), a student-facing view, and broader test coverage are the open items.
+The webapp (`web_sota/`, React + Vite) has Dashboard, Roster (list, add, delete), Classes, Courses (read-only list), Tools, Logs, Settings and Help pages. Build it with `bun run build` in `web_sota/`; the REST server then serves it on port 11105.
+
+See `TODO.md` for open items: roster editing and CSV import, course modules, timetable, progress dashboard, a student-facing view, and broader test coverage.
 
 ## Quick start
 
 ```powershell
 cd D:\Dev\repos\classroom-mcp
 uv sync
-uv run pytest tests\ -q      # 2 files, 6 tests, currently passing
+uv run pytest tests\ -q
 uv run python -m classroom_mcp.tools     # MCP server, stdio
 uv run python -m classroom_mcp.api       # REST API, port 11105
 ```

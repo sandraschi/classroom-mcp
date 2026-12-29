@@ -1,6 +1,6 @@
 # classroom-mcp — Status
 
-**Updated**: 2026-09-28
+**Updated**: 2026-12-29
 
 ## Current State
 
@@ -21,7 +21,7 @@
 | MCP tools | ✅ | 45 tools + plan_lesson prompt + classroom://status resource |
 | Server ops | ✅ | help, status, server_shutdown; REST /api/status + POST /api/shutdown |
 | Repo hygiene | ✅ | start.ps1/bat, CI (ruff/format/pyright/pytest), pre-commit, session files, llms, glama |
-| Git | ✅ | Initialized, pushed to GitHub (private) |
+| Git | ✅ | Initialized, pushed to GitHub (public) |
 
 ## Architecture
 
@@ -44,20 +44,18 @@ classroom-mcp (:11105)         learnbot-mcp (:11101)
 
 ## Known gaps
 
-- Webapp not built — `web_sota/` is a stub (no package.json). Roster, courses,
-  timetable, progress dashboard still open (see TODO.md P1).
+- Webapp is partial: Dashboard, Roster, Classes, Courses (read-only), Tools, Logs,
+  Settings and Help exist in `web_sota/`. Timetable, progress dashboard, course
+  modules and roster editing are open (see TODO.md P1).
 - No portmanteau refactor (45 individual tools) and no stdio→HTTP proxy —
   deferred as breaking/architectural work, not drift.
 - Prefab UI (`prefab-ui` dep + `app=True` cards) deferred — package
   unverifiable offline; adding an unresolvable dep would break `uv sync`.
 - MCPB pack needs the DXT desktop app or `mcpb` CLI (`just mcpb-pack`
   validates and then reports the manual step).
-- No tests — `tests/` is empty. See CHANGELOG 0.2.0 for two bugs (email
-  upsert collision, learnbot-mcp bridge port/path) that shipped
-  undetected because of this.
-- No `README.md`, `glama.json`, or `llms.txt`/`llms-full.txt`.
+- Thin tests: about 42% coverage, none for the REST API (`api.py`).
 
 ## What's Next
 
-See [TODO.md](TODO.md). Priority: webapp pages (roster, courses, timetable,
-progress dashboard), student-facing view, test coverage.
+See [TODO.md](TODO.md). No feature work is scheduled; the repo is kept
+green until it is used.

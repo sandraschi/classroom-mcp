@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- CI: pyright runs from the project environment (`uv run pyright`, now a dev
+  dependency). `uvx pyright` could not see installed packages and failed every run.
+- `database.py`: the pooled connection is only published once its pragmas are set,
+  which also clears three pyright errors.
+- Docs: README, STATUS, TODO, AGENTS, CLAUDE and llms-full.txt match the code
+  (partial webapp, existing tests, missing tools, public repo).
+
 ## [0.2.1] — 2026-09-28 (assfix)
 
 ### Added

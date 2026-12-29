@@ -21,11 +21,11 @@ MCP over stdio (`python -m classroom_mcp`), REST on :11105 (`python -m classroom
 | `src/classroom_mcp/api.py` | Starlette REST (explicit Tauri origins + Tailscale/LAN regex CORS) |
 | `src/classroom_mcp/config.py` | pydantic-settings; `LEARNBOT_URL` default `http://127.0.0.1:11101` |
 | `skills/classroom/SKILL.md` | Agent tool-awareness prompt |
-| `tests/` | Regression tests (email-upsert collision, learnbot bridge) |
+| `tests/` | Email upsert, learnbot bridge, activity log, tool logging |
 
 ## Standards
 
 - Python 3.12+, `uv run` (never naked `python`), ruff line-length 100, ASCII-only prose (no em dashes).
 - Fleet bars: `mcp-central-docs/standards/AGENT_PROTOCOLS.md`; ports in `operations/WEBAPP_PORTS.md` (11105/11106, adjacent, unforbidden).
 - Optional bridge: learnbot-mcp on :11101 (`assignment_create_with_lesson`, `syllabus_generate`); server works standalone.
-- Webapp not built yet (ports reserved, `web_sota/` is a stub) — see `TODO.md` P1.
+- Webapp is partial (`web_sota/`, React + Vite; dev port 11106, built SPA served on 11105) - see `TODO.md` P1.

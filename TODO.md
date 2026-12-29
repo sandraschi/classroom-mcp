@@ -1,11 +1,13 @@
 # classroom-mcp — TODO
 
-**Updated**: 2026-07-15
+**Updated**: 2026-12-29
 
 ## P1 — Webapp
 
-- [ ] **Roster page** — student list with add/edit/deactivate, CSV import
-- [ ] **Courses page** — course list, module tree, courseware items per module
+- [x] **Roster page** - student list with add and delete
+- [ ] Roster: edit, deactivate, CSV import
+- [x] **Courses page** - read-only course list
+- [ ] Courses: module tree, courseware items per module
 - [ ] **Teaching agents page** — assign agents to courses, edit persona prompts
 - [ ] **Timetable page** — calendar view with class sessions, assignment due dates
 - [ ] **Progress dashboard** — grid of students × assignments with scores, CSV export

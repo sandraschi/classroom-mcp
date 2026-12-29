@@ -31,16 +31,16 @@ classroom-mcp (management)
 - `student_create`, `student_get`, `student_list`, `student_update`, `student_delete`
 
 ### Classes
-- `class_create`, `class_list`, `class_get`, `class_add_student`, `class_remove_student`, `class_delete`
+- `class_create`, `class_list`, `class_get`, `class_update`, `class_add_student`, `class_remove_student`, `class_delete`
 
 ### Assignments
-- `assignment_create`, `assignment_list`, `assignment_delete`
+- `assignment_create`, `assignment_list`, `assignment_delete`, `assignment_create_with_lesson`
 
 ### Progress
 - `progress_record`, `progress_list`
 
 ### Courses
-- `course_create`, `course_list`, `course_get`, `course_delete`
+- `course_create`, `course_list`, `course_get`, `course_update`, `course_delete`
 
 ### Modules
 - `module_create`, `module_list`, `module_delete`
@@ -50,6 +50,10 @@ classroom-mcp (management)
 
 ### Teaching Agents
 - `agent_create`, `agent_list`, `agent_delete`
+
+### Human teachers and referrals
+- `human_teacher_create`, `human_teacher_list`, `human_teacher_get`, `human_teacher_delete`
+- `referral_create`, `referral_list`, `referral_update_status`
 
 ### AI generation
 - `syllabus_generate`, `courseware_generate_ai`, `syllabus_list`
@@ -74,7 +78,7 @@ classroom-mcp (management)
 | `src/classroom_mcp/database.py` | Schema + CRUD for all entities |
 | `src/classroom_mcp/tools.py` | MCP tool registrations |
 | `src/classroom_mcp/api.py` | Starlette REST API |
-| `docs/DISTANCE_LEARNING.md` | Full architecture doc |
+| `web_sota/` | React + Vite webapp (partial, see `TODO.md`) |
 
 ## Code Rules
 
@@ -82,7 +86,7 @@ classroom-mcp (management)
 - FastMCP 3.4+ tool patterns
 - pydantic-settings for config
 - All CRUD returns dict with `success` bool
-- REST API mirrors MCP tools on port 11105
+- REST API on port 11105 covers a subset of the MCP tools (see `llms-full.txt`)
 
 
 ## Fleet rules: line endings and branches
